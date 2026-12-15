@@ -1,0 +1,32 @@
+/* Pages of the frame: settings, privacy, charter. Charter tokens only. */
+
+/* Privacy notice: public, outside the frame, so it carries its own page margins. */
+.privacy { max-width: 46rem; margin: 0 auto; padding: var(--space-24) var(--space-20) var(--space-72); }
+.privacy h1 { margin: var(--space-48) 0 var(--space-12); font-weight: 800; font-size: 32px; line-height: 1.15; text-wrap: balance; }
+.privacy h2 { margin: var(--space-24) 0 var(--space-8); font-size: 18px; font-weight: 800; }
+.privacy p { margin: 0 0 var(--space-12); }
+.privacy a { color: var(--accent); }
+
+/* Charter page: version, colours, icons, rules (HTML written by the BFF, styled under .charte-regles). */
+.charte-version { margin: 0 0 var(--space-20); color: var(--ink-soft); }
+.charte-bloc { margin-bottom: var(--space-20); }
+.charte-bloc h2 { margin-top: 0; }
+.charte-couleurs, .charte-icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
+.charte-couleurs li, .charte-icones li { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+.charte-pastille { flex: none; width: var(--space-24); height: var(--space-24); }
+.charte-pastille rect { stroke: var(--rule-strong); }
+.charte-icone { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--space-32); height: var(--space-32); color: var(--ink); }
+.charte-icone svg { width: var(--space-24); height: var(--space-24); }
+.charte-regles h1 { margin: 0 0 var(--space-12); font-size: 24px; }
+.charte-regles h2 { margin: var(--space-24) 0 var(--space-8); font-size: 18px; }
+.charte-regles h2:first-child { margin-top: 0; }
+.charte-regles h3 { margin: var(--space-20) 0 var(--space-8); font-size: 15px; }
+.charte-regles p { margin: 0 0 var(--space-12); }
+.charte-regles ul, .charte-regles ol { margin: 0 0 var(--space-12); padding-left: var(--space-24); }
+.charte-regles code { padding: 0 var(--space-4); border-radius: var(--radius-xs); background: var(--bg-alt); font: 13px var(--font-mono); }
+.charte-regles pre { margin: 0 0 var(--space-12); padding: var(--space-12); overflow-x: auto; border-radius: var(--radius-md); background: var(--bg-alt); }
+.charte-regles pre code { padding: 0; background: none; }
+.charte-regles table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.charte-regles th, .charte-regles td { padding: var(--space-8); border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.charte-regles blockquote { margin: 0 0 var(--space-12); padding-left: var(--space-12); border-left: 3px solid var(--rule-strong); color: var(--ink-soft); }
+.charte-regles a { color: var(--accent); }

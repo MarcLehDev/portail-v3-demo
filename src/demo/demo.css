@@ -1,0 +1,13 @@
+/* Public demo only: loaded by startDemo, never by the production build. */
+.demo-banner {
+  position: fixed; z-index: 1000; left: 50%; bottom: var(--space-12); transform: translateX(-50%);
+  max-width: min(32rem, calc(100vw - 2 * var(--space-12)));
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--accent); border-radius: var(--radius-md);
+  background: var(--bg); color: var(--ink); font-size: 13px; line-height: 1.4;
+  box-shadow: 0 2px 8px rgb(17 24 39 / 12%);
+}
+.demo-banner strong { color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+.demo-lines { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+.demo-lines li { display: grid; gap: 2px; }
+.demo-lines span { color: var(--ink-muted); font-size: 13px; }

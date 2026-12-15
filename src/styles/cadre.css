@@ -1,0 +1,208 @@
+/* Frame of the signed-in portal: menu (left), page (centre), « À suivre » panel (right). Charter tokens only, no inline style (CSP). */
+.icone { display: inline-flex; flex: none; width: var(--space-20); height: var(--space-20); }
+.icone svg { width: 100%; height: 100%; }
+
+.cadre {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr) 280px;
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-12);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+
+/* The panel reduced to its rail: only the width changes. */
+.cadre:has(.panneau-rail) { grid-template-columns: 264px minmax(0, 1fr) 72px; }
+
+/* The notifications container (Sonner) draws itself fixed: it must not take a cell of the grid. */
+.cadre > section[aria-label^='Notifications'] { position: absolute; }
+
+button:focus-visible, a:focus-visible, [tabindex='-1']:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* Left column */
+.menu-lateral { display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; min-height: 0; padding: var(--space-12); }
+.menu-identite { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); }
+.menu-identite .brand { align-items: flex-end; gap: var(--space-8); min-width: 0; }
+.menu-identite .logo { width: 56px; height: auto; }
+.menu-identite .brand-name { padding-bottom: var(--space-8); font-size: 17px; line-height: 1.3; letter-spacing: 0; -webkit-text-stroke: 0.5px currentColor; }
+.menu-tiroir { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.menu-tiroir-contenu { display: flex; flex: 1; flex-direction: column; gap: var(--space-12); min-height: 0; overflow-y: auto; }
+.menu-bas { margin-top: auto; }
+.menu-mobile-bouton, .menu-mobile-fermer, .barre-titre { display: none; }
+
+.menu { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.menu[hidden] { display: none; }
+.menu-comptes { gap: 0; margin: var(--space-4) 0 var(--space-4) var(--space-8); border-left: 1px solid var(--rule); }
+
+.nav-link, .menu-groupe-titre {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--space-32);
+  padding: var(--space-4) var(--space-12);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-soft);
+  font: 500 14px/1.5 var(--font-body);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-link:hover, .menu-groupe-titre:hover { color: var(--accent); background: var(--bg-tint); }
+.nav-link[aria-current='page'] { color: var(--accent); background: var(--bg-tint); }
+.nav-link > .icone:first-child, .menu-groupe-titre > .icone:first-child { width: 18px; height: 18px; }
+.menu-groupe-titre > span:not(.icone):not(.menu-contexte) { flex: 1; }
+.menu-groupe-titre > .icone:last-child { width: var(--space-12); height: var(--space-12); transition: transform 0.15s var(--ease-out); }
+.menu-groupe-titre[aria-expanded='true'] > .icone:last-child { transform: rotate(90deg); }
+.menu-contexte { color: var(--ink-muted); font-size: 11px; }
+.menu-groupe-titre[aria-expanded='true'] .menu-contexte { display: none; }
+.menu-comptes .nav-link { font-size: 13px; font-weight: 400; }
+
+/* Centre: the page. It scrolls inside the frame on a computer. */
+.cadre-contenu {
+  min-width: 0;
+  min-height: 0;
+  margin-block: var(--space-12);
+  padding: var(--space-24) var(--space-20) var(--space-48);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  scrollbar-color: var(--rule-strong) var(--surface);
+}
+
+.cadre-contenu h1 { margin: 0 0 var(--space-24); font-weight: 800; font-size: 32px; line-height: 1.15; text-wrap: balance; }
+
+/* Right panel */
+.panneau-lateral { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; min-height: 0; padding: var(--space-12); overflow-y: auto; }
+.panneau-largeur, .panneau-rail button, .resume-temporaire button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--space-32);
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.panneau-largeur { align-self: flex-end; font-size: 13px; }
+.panneau-largeur:hover, .panneau-rail button:hover, .resume-temporaire button:hover { background: var(--bg-tint); color: var(--accent); }
+.cadre:has(.panneau-rail) .panneau-largeur { align-self: stretch; }
+.panneau-rail { display: grid; gap: var(--space-8); }
+
+.resume-lateral { padding: var(--space-20); border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); }
+.resume-lateral h2 { margin: 0 0 var(--space-12); font-size: 18px; font-weight: 800; }
+.resume-lateral h3 { margin: var(--space-12) 0 var(--space-4); font-size: 14px; font-weight: 700; color: var(--accent); }
+.resume-indisponible { margin: 0; color: var(--ink-muted); font-size: 13px; }
+
+.resume-temporaire {
+  position: fixed;
+  z-index: 30;
+  width: min(360px, calc(100% - var(--space-40)));
+  max-height: calc(100dvh - var(--space-40));
+  margin: 0;
+  padding: var(--space-20);
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+}
+
+.resume-temporaire-entete { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); margin-bottom: var(--space-20); }
+.resume-temporaire h2 { margin: 0; font-size: 18px; font-weight: 800; }
+
+/* Meldèv: a place held for the mascot (the conversation does not exist yet). The sprite is a background image, so no inline style. */
+.meldev { margin-top: auto; padding-top: var(--space-24); }
+.meldev-carte { padding: var(--space-20); border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); }
+.meldev-identite { display: flex; align-items: center; gap: var(--space-8); }
+.meldev-sprite { display: block; flex: none; width: 74px; height: 80px; background: url('/mascotte/spritesheet.webp') no-repeat 0 0 / 592px 720px; }
+.meldev h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.meldev-etat { color: var(--ink-faint); font-size: 12px; }
+.meldev-aide { margin: var(--space-12) 0 var(--space-20); color: var(--ink-muted); font-size: 13px; }
+.meldev-libelle { display: block; margin-bottom: var(--space-4); color: var(--ink-muted); font-size: 12px; }
+.meldev-compositeur {
+  display: block;
+  width: 100%;
+  padding: var(--space-8);
+  resize: none;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.meldev-compositeur::placeholder { color: var(--ink-soft); opacity: 1; }
+.meldev-mobile { display: none; }
+.meldev-rail { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); margin-top: auto; color: var(--ink-muted); font-size: 10px; text-align: center; overflow-wrap: anywhere; }
+.meldev-rail .meldev-sprite { width: 37px; height: 40px; background-size: 296px 360px; }
+
+/* Phone: a bar at the top (dragon = menu button, title of the page, transparent once the page scrolls) and the menu in a native dialog. */
+@media (max-width: 1100px) {
+  .cadre { display: flex; flex-direction: column; gap: 0; height: auto; min-height: 100dvh; overflow: visible; padding-bottom: env(safe-area-inset-bottom); }
+  .cadre > * { min-width: 0; max-width: 100%; }
+  .menu-lateral { position: sticky; top: 0; z-index: 12; padding: var(--space-4) var(--space-12); background: var(--surface); transition: background-color 0.2s ease-out, border-color 0.2s ease-out; }
+  .menu-identite { display: grid; grid-template-columns: var(--touch-target) minmax(0, 1fr) var(--touch-target); align-items: center; gap: var(--space-8); min-height: 52px; }
+  .menu-identite .brand { position: absolute; visibility: hidden; } /* stays rendered: its SVG holds the clip paths the button's dragon uses */
+  .menu-mobile-bouton { display: grid; place-items: center; width: var(--touch-target); height: var(--touch-target); min-height: var(--touch-target); padding: 0; border: 1px solid transparent; border-radius: var(--radius-full); background: transparent; transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out; cursor: pointer; }
+  .menu-mobile-bouton .logo { width: var(--space-32); }
+  .barre-titre { display: block; grid-column: 2; margin: 0; overflow: hidden; font: 700 16px/1.2 var(--font-body); text-align: center; text-overflow: ellipsis; white-space: nowrap; transition: opacity 0.2s ease-out; }
+  .entete-defilee .menu-lateral { border-bottom-color: transparent; background: transparent; }
+  .entete-defilee .barre-titre { opacity: 0; }
+  .entete-defilee .menu-mobile-bouton { border-color: var(--rule); background: var(--surface); box-shadow: var(--shadow-menu); }
+  .cadre-contenu { flex: none; margin: 0; padding-top: var(--space-8); overflow: visible; overscroll-behavior: auto; border: 0; border-radius: 0; border-bottom: 1px solid var(--rule); }
+  .cadre-contenu h1 { margin-bottom: var(--space-12); font-size: 26px; }
+  .nav-link, .menu-groupe-titre { min-height: var(--touch-target); }
+}
+
+/* The drawer: a native modal <dialog> on a phone (focus trap, Escape and inert page are the browser's); its veil is the ::backdrop. */
+@media (max-width: 1100px) {
+  dialog.menu-tiroir { position: fixed; inset: 0 auto 0 0; z-index: 20; width: min(320px, 90vw); height: 100dvh; max-height: none; margin: 0; padding: var(--space-20); border: 0; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-menu); overflow-y: auto; }
+  dialog.menu-tiroir:not([open]) { display: none; }
+  dialog.menu-tiroir[open] { display: flex; }
+  dialog.menu-tiroir::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
+  .menu-mobile-fermer { display: block; min-height: var(--touch-target); padding: var(--space-8) var(--space-12); border: 1px solid var(--rule-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+  .meldev-mobile { display: flex; align-items: center; gap: var(--space-8); min-height: var(--touch-target); padding: var(--space-4) var(--space-12) var(--space-4) var(--space-4); border: 1px solid var(--rule-strong); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); font: 700 13px/1.4 var(--font-body); text-align: left; cursor: not-allowed; }
+  .meldev-mobile-etat { display: block; color: var(--ink-muted); font-size: 12px; font-weight: 400; }
+}
+
+@media (pointer: coarse) {
+  .nav-link, .menu-groupe-titre, .panneau-largeur, .panneau-rail button { min-height: var(--touch-target); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-groupe-titre > .icone:last-child, .menu-lateral, .barre-titre, .menu-mobile-bouton { transition: none; }
+}
+
+/* Sign-out button: a button that looks like a link of the menu. */
+.nav-bouton { font-weight: 500; }
+.nav-bouton:disabled { cursor: progress; opacity: 0.6; }
+
+/* Drawer open: the page behind does not scroll. */
+@media (max-width: 1100px) {
+  .menu-ouvert { height: 100dvh; overflow: hidden; }
+}
+
+/* Panel reduced to its 72 px rail: tighter, so the labels fit. */
+.cadre:has(.panneau-rail) .panneau-lateral { padding-inline: var(--space-8); }
+.cadre:has(.panneau-rail) .panneau-largeur { padding-inline: 0; font-size: 11px; }
+.cadre:has(.panneau-rail) .meldev-rail { overflow-wrap: normal; font-size: 9px; }
+
+/* A summary opened from the rail sits next to it, at the top of the panel (the rail is 72 px wide). */
+.resume-temporaire { top: var(--space-12); left: auto; right: calc(72px + var(--space-20)); }

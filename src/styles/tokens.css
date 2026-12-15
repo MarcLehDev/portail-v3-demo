@@ -1,0 +1,117 @@
+/*
+ * Design system Marc Lehmann — tokens de référence (v0.1.0)
+ * Source de vérité pour tous les projets PERSONNELS (jamais pour un projet client).
+ * Charte détaillée : charte/README.md — historique : charte/CHANGELOG.md.
+ *
+ * Repris de MarcLehmann.dev/site-vitrine/src/styles/tokens.css (main@5183ab9) pour les
+ * couleurs, polices et le mouvement. Les espacements, rayons, ombres et gabarits, relevés
+ * dans les composants du site, deviennent ici des variables.
+ *
+ * Palette par défaut : "tech" (violet). La palette "classic" (palettes/classic.css) est
+ * expérimentale : une seule des deux restera, après retour des testeurs (v1.0.0).
+ * Light mode uniquement : pas de mode sombre, choix assumé.
+ */
+
+:root {
+  /* Couleur — une seule teinte de marque */
+  --accent: #6D28D9;
+  --accent-ink: #FFFFFF;
+
+  --ink: #111827;
+  --ink-soft: #374151;
+  --ink-muted: #4B5563;
+  /* 4.83:1 sur blanc (AA). Jamais plus clair pour du texte porteur d'information. */
+  --ink-faint: #6B7280;
+  /* Décoratif ou état "à venir" uniquement (sous 4.5:1). */
+  --ink-ghost: #9CA3AF;
+
+  --bg: #FFFFFF;
+  --bg-alt: #F9FAFB;
+  --bg-raised: #FAFAFA;
+  --bg-tint: color-mix(in srgb, var(--accent) 6%, white);
+  --surface: #FFFFFF;
+  --rule: #E5E7EB;
+  --rule-strong: #D1D5DB;
+  --focus: #2563EB;
+  /* 6.47:1 sur blanc. Toujours accompagné d'un texte. */
+  --danger: #B91C1C;
+  /* v0.14.0 — « à revoir » : état à reprendre, jamais une erreur. 5,02:1 sur blanc, 4,81:1 sur --bg-alt. Toujours accompagné d'un texte. */
+  --attention: #B45309;
+
+  /* Typographie — Google Fonts */
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Espacement — base 4px, nommé par valeur */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-72: 72px;
+
+  /* Rayons — radius-md pour tout contrôle, radius-lg pour les cartes */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-full: 999px;
+
+  /* Ombres — jamais au repos : survol ou élément flottant uniquement */
+  --shadow-cta-hover: 0 4px 14px color-mix(in srgb, var(--accent) 40%, transparent);
+  --shadow-light-hover: 0 8px 20px rgba(0, 0, 0, 0.25);
+  --shadow-float: 0 24px 48px -16px rgba(0, 0, 0, 0.35);
+  --shadow-menu: 0 12px 32px -12px rgba(0, 0, 0, 0.18);
+
+  /* Gabarits */
+  --wrap-max: 1200px;
+  --touch-target: 44px;
+
+  /* Mouvement — --lift passe à 0 en prefers-reduced-motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --lift: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lift: 0px;
+  }
+}
+
+/*
+ * Visualisation de données (v0.7.0) : tableau de bord du portail.
+ * Couleurs de remplissage uniquement (barres, jauges, pastilles, bords) : 3,5:1 à 4,2:1 sur blanc,
+ * donc jamais pour du texte. Aucun texte posé sur --viz-1 ou --viz-2 (4,1:1 avec l'encre).
+ */
+:root {
+  --viz-1: oklch(62% 0.25 295);
+  --viz-2: oklch(60% 0.22 268);
+  --viz-3: oklch(66% 0.25 340);
+  --viz-grad: linear-gradient(90deg, var(--viz-2), var(--viz-1) 55%, var(--viz-3));
+  --viz-glow: 0 5px 16px -4px color-mix(in oklch, var(--viz-1) 50%, transparent);
+}
+
+/*
+ * Repère des boîtes mail (v0.8.0) : une nuance par boîte (pastille, filet, barre), jamais pour du texte ni pour un fond.
+ * Les trois premières reprennent --viz-*. Contraste sur blanc (seuil 3:1 des éléments graphiques) :
+ * 4,2 · 4,2 · 3,6 · 3,9 · 3,4 · 3,4 · 3,2 · 4,6:1. Le repère s'accompagne toujours du nom de la boîte.
+ */
+:root {
+  --boite-1: var(--viz-1);
+  --boite-2: var(--viz-2);
+  --boite-3: var(--viz-3);
+  --boite-4: oklch(60% 0.17 245);
+  --boite-5: oklch(62% 0.12 195);
+  --boite-6: oklch(62% 0.15 150);
+  --boite-7: oklch(66% 0.13 75);
+  --boite-8: oklch(58% 0.17 35);
+}

@@ -1,0 +1,71 @@
+/* Home screen: tiles on a grid of six columns (class tile-N = N columns), customisation mode. Charter tokens only. */
+.tile { position: relative; grid-column: span 3; min-width: 0; padding: var(--space-20); border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); }
+.tile-1 { grid-column: span 1; }
+.tile-2 { grid-column: span 2; }
+.tile-3 { grid-column: span 3; }
+.tile-4 { grid-column: span 4; }
+.tile-5 { grid-column: span 5; }
+.tile-6 { grid-column: 1 / -1; }
+
+.home-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-20); }
+
+@media (max-width: 900px) {
+  .tile-1, .tile-2, .tile-3, .tile-4, .tile-5 { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr); }
+  .tile { grid-column: 1 / -1; }
+}
+
+/* Preview of the phone layout on a wide screen: one column. */
+.home-grid-phone-preview { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; }
+.home-grid-phone-preview > .tile { grid-column: 1 / -1; }
+
+.tile-header { display: flex; align-items: center; gap: var(--space-8); margin-bottom: var(--space-12); }
+.tile-header h2 { flex: 1; margin: 0; font-size: 18px; font-weight: 800; color: var(--accent); }
+.tile-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: var(--touch-target); min-height: var(--touch-target); border: 0; border-radius: var(--radius-md); background: var(--surface); color: var(--accent); cursor: pointer; }
+.tile-toggle .icone { transition: transform 0.15s var(--ease-out); }
+.tile-toggle[aria-expanded='true'] .icone { transform: rotate(-90deg); }
+.tile-toggle[aria-expanded='false'] .icone { transform: rotate(90deg); }
+.tile-body[hidden] { display: none; }
+.tile-unavailable { margin: 0; color: var(--ink-muted); }
+
+/* Drop mark of the drag and drop: a bar before or after the tile under the pointer. */
+.tile.drop-before::before, .tile.drop-after::after { content: ''; position: absolute; z-index: 2; left: 0; right: 0; height: 3px; border-radius: var(--radius-full); background: var(--accent); }
+.tile.drop-before::before { top: calc(-1 * var(--space-12)); }
+.tile.drop-after::after { bottom: calc(-1 * var(--space-12)); }
+
+/* « Personnaliser » button, banner of the editing mode, bar of each tile. */
+.home-customize { display: inline-flex; align-items: center; justify-content: center; min-width: var(--space-32); min-height: var(--space-32); padding: 0; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--surface)); border-radius: var(--radius-md); background: var(--bg-tint); color: var(--accent); cursor: pointer; }
+.entete-droite { display: flex; align-items: center; gap: var(--space-12); }
+.entete-droite p { margin: 0; color: var(--ink-muted); }
+.home-customize:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+
+.edit-banner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); margin: 0 0 var(--space-20); padding: var(--space-8) var(--space-12); border: 1px solid var(--accent); border-radius: var(--radius-md); background: var(--bg-tint); font-size: 13px; }
+.edit-choice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.edit-choice > span { color: var(--ink-soft); font-weight: 700; }
+.edit-banner button, .edit-bar button { min-height: var(--space-32); padding: 0 var(--space-12); border: 1px solid var(--rule-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.edit-choice button[aria-pressed='true'] { border-color: var(--accent); background: var(--bg-tint); color: var(--accent); font-weight: 700; }
+.edit-banner .edit-primary { margin-left: auto; border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+.edit-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-12); margin: 0 0 var(--space-12); padding: var(--space-8); border: 1px dashed var(--rule-strong); border-radius: var(--radius-md); background: var(--bg-alt); }
+.edit-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); min-width: 0; }
+.edit-group > span, .edit-group > label { margin-right: var(--space-4); color: var(--ink-soft); font-size: 12px; font-weight: 700; }
+.edit-note { color: var(--ink-muted); font-weight: 400; }
+.edit-group button:not(.edit-handle) .icone, .edit-handle .icone { width: 18px; height: 18px; }
+.edit-group button:has(.icone) { display: inline-grid; place-items: center; width: var(--space-32); padding: 0; }
+.edit-group button:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-tint); color: var(--accent); }
+.edit-group button:disabled { background: var(--bg-alt); color: var(--ink-ghost); cursor: not-allowed; }
+.edit-handle { cursor: grab; touch-action: none; }
+.edit-group input[type='range'] { width: 8rem; height: var(--space-24); margin: 0; accent-color: var(--accent); cursor: pointer; }
+.edit-group output { min-width: 2.2rem; font: 500 12px var(--font-mono); }
+
+@media (pointer: coarse) {
+  .edit-banner button, .edit-bar button, .home-customize { min-height: var(--touch-target); }
+  .edit-group button:has(.icone) { width: var(--touch-target); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-toggle .icone { transition: none; }
+}

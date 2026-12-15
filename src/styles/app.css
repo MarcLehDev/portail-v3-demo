@@ -1,0 +1,105 @@
+/* Waiting page of portal v3: tokens of the charter only (design-system v0.13.0), no value when a token exists. */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.attente {
+  max-width: var(--wrap-max);
+  margin: 0 auto;
+  padding: var(--space-72) var(--space-40);
+}
+
+.attente h1 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 32px;
+  text-wrap: balance;
+  margin: 0 0 var(--space-24);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.attente [role='status'] {
+  color: var(--ink-soft);
+}
+
+/* Sign-in screen: same look as the portal's current /Login (mockup), charter tokens only. */
+*, *::before, *::after { box-sizing: border-box; }
+
+.connexion {
+  max-width: var(--wrap-max);
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-20) var(--space-72);
+}
+
+@media (min-width: 960px) {
+  .connexion { padding-inline: var(--space-40); }
+}
+
+.connexion h1 {
+  margin: var(--space-48) 0 var(--space-12);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.logo { display: block; width: auto; flex: none; }
+.logo-ink { fill: var(--ink); }
+.logo-accent { fill: var(--accent); }
+
+.brand { display: flex; align-items: center; gap: var(--space-12); color: var(--ink); text-decoration: none; }
+.brand-name { font: 700 16px/1 var(--font-mono); letter-spacing: 0.02em; }
+
+.form-login { display: grid; gap: var(--space-8); max-width: 420px; margin-top: var(--space-24); }
+.form-login input {
+  min-height: var(--space-40);
+  padding: 0 var(--space-12);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.form-login input:focus-visible,
+.btn:focus-visible,
+.brand:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.btn {
+  min-height: var(--space-40);
+  margin-top: var(--space-12);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--bg);
+  font: 700 15px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.btn:disabled { opacity: 0.6; cursor: progress; }
+
+.btn-ghost { padding: 0 var(--space-12); background: var(--bg); color: var(--ink-soft); border: 1px solid var(--rule-strong); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.form-erreur { color: var(--accent); font-weight: 500; }
+
+.choix-confiance { display: flex; gap: var(--space-8); align-items: flex-start; margin-top: var(--space-8); }
+.form-login .choix-confiance input { min-height: 0; margin-top: var(--space-4); }
+.choix-confiance small { display: block; color: var(--ink-muted); }
+
+@media (pointer: coarse) {
+  .brand, .btn, .form-login input { min-height: var(--touch-target); }
+}

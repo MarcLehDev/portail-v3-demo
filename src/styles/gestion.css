@@ -1,0 +1,89 @@
+/* Management screens (settings lists): the grammar of /Profil/ConnexionsIa, shared by every screen that lists things.
+   A header (title, actions), a framed dense table, text actions on each row, short notes. Charter tokens only. */
+.entete-page { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12) var(--space-20); margin: 0 0 var(--space-20); }
+.entete-page h1 { margin: 0; font-weight: 800; font-size: 32px; line-height: 1.15; text-wrap: balance; }
+.gestion .actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+
+.gestion .note { margin: var(--space-12) 0; color: var(--ink-muted); font-size: 13px; }
+.gestion .tableau-cadre { position: relative; overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius-lg); }
+.gestion .tableau { width: 100%; border-collapse: collapse; font-size: 14px; }
+.gestion .tableau th { padding: 6px var(--space-12); border-bottom: 1px solid var(--rule); background: var(--bg-alt); color: var(--ink-faint); font: 700 12px/1.4 var(--font-body); text-align: left; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.gestion .tableau td { height: var(--space-24); padding: var(--space-4) var(--space-12); border-bottom: 1px solid var(--rule); line-height: 1.35; vertical-align: middle; }
+.gestion .tableau .tri-entete { display: inline-flex; align-items: center; gap: var(--space-4); padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.gestion .tableau .tri-entete:hover { color: var(--ink); }
+.gestion .tableau .tri-entete:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.gestion .tableau .tri-sens { color: var(--accent); font-size: 10px; }
+.gestion .tableau .groupe { padding: var(--space-4) var(--space-12) var(--space-4) var(--space-8); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); border-left: 3px solid var(--rule-strong); background: var(--bg-alt); color: var(--ink-muted); font: 400 13px/1.4 var(--font-mono); letter-spacing: normal; text-transform: none; white-space: normal; }
+.gestion .tableau .groupe-bloc:first-of-type .groupe { border-top: 0; }
+.gestion .tableau .groupe-contenu { display: flex; align-items: center; gap: var(--space-8); }
+.gestion .tableau .groupe-info { margin-left: auto; color: var(--ink-faint); font-size: 12px; }
+.gestion .tableau tbody tr:last-child td { border-bottom: 0; }
+.gestion .tableau tbody tr:hover { background: var(--bg-tint); }
+.gestion .tableau .principal { font-weight: 700; }
+.gestion .tableau .principal { white-space: nowrap; }
+.gestion .tableau .principal a { color: inherit; text-decoration: none; }
+.gestion .tableau .principal a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.gestion .tableau .principal a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.gestion .tableau td.secondaire { display: table-cell; }
+.gestion .tableau .secondaire { display: block; color: var(--ink-muted); font-size: 12px; font-weight: 400; }
+.gestion .tableau .date { color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gestion .tableau .actions-ligne { text-align: right; }
+.gestion .tableau .actions-ligne > * + * { margin-left: var(--space-12); }
+.gestion .protegee { color: var(--ink-muted); font-size: 12px; }
+
+.gestion .lien-action { padding: 0; border: 0; background: none; color: var(--accent); font: 600 13px var(--font-body); text-decoration: none; cursor: pointer; }
+.gestion .lien-action:hover { text-decoration: underline; text-underline-offset: 2px; }
+.gestion .lien-action.danger { color: var(--danger); }
+.gestion .lien-action:disabled { color: var(--ink-ghost); cursor: progress; text-decoration: none; }
+.gestion .lien-action:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.gestion .badge { margin-left: var(--space-8); color: var(--accent); font-size: 12px; font-weight: 700; }
+.gestion .erreur { margin: var(--space-12) 0; padding: var(--space-8) var(--space-12); border: 1px solid var(--danger); border-left-width: 4px; border-radius: var(--radius-md); background: var(--bg-alt); color: var(--ink); font-size: 14px; }
+
+@media (pointer: coarse) {
+  .gestion .lien-action { min-height: var(--touch-target); }
+}
+
+/* Sheet (fiche): a native dialog opened by showModal(), from the account sheet of /Profil/CompteEmail.
+   Add, modify and duplicate share it; the result of a creation (token) shows once in the same dialog. */
+.gestion .fiche { padding: 0; border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); }
+.gestion .fiche[open] { width: min(640px, calc(100% - var(--space-40))); max-height: calc(100vh - var(--space-40)); max-height: calc(100dvh - var(--space-40)); margin: auto; box-shadow: var(--shadow-float); }
+.gestion .fiche::backdrop { background: color-mix(in srgb, var(--ink) 45%, transparent); }
+.gestion .fiche[open] form { display: flex; flex-direction: column; max-height: inherit; }
+.gestion .fiche-tete { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-20) var(--space-20) var(--space-12); }
+.gestion .fiche-tete h2 { margin: 0; font-size: 22px; font-weight: 800; overflow-wrap: anywhere; }
+.gestion .fiche-corps { flex: 1; padding: var(--space-12) var(--space-20) var(--space-20); overflow-y: auto; }
+.gestion .fiche-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-12); padding: var(--space-12) var(--space-20); border-top: 1px solid var(--rule); background: var(--surface); }
+.gestion .fiche-resultat .fiche-pied { margin: var(--space-12) calc(-1 * var(--space-20)) calc(-1 * var(--space-20)); }
+.gestion .fiche .erreur { margin: 0 0 var(--space-12); }
+
+.gestion .grille-champs { display: grid; gap: var(--space-12); }
+.gestion .champ { display: grid; gap: var(--space-4); align-content: start; }
+.gestion .champ label { color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+.gestion .champ input, .gestion .champ select, .gestion .champ textarea { width: 100%; min-height: var(--space-32); padding: var(--space-4) var(--space-8); border: 1px solid var(--rule-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: 400 14px var(--font-body); }
+.gestion .champ textarea { resize: vertical; line-height: 1.55; }
+.gestion .champ [readonly] { background: var(--bg-alt); color: var(--ink-muted); }
+.gestion .champ [aria-invalid="true"] { border-color: var(--danger); }
+.gestion .champ :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.gestion .champ small { color: var(--ink-muted); font-size: 12px; }
+.gestion .champ .erreur-champ { color: var(--danger); font-weight: 600; }
+.gestion .mono-champ { font-family: var(--font-mono); }
+
+@media (pointer: coarse) {
+  .gestion .champ input, .gestion .champ select, .gestion .champ textarea { min-height: var(--touch-target); font-size: 16px; }
+  .gestion .fiche .btn, .gestion .fiche .lien-action { min-height: var(--touch-target); }
+}
+
+/* Reordering: the handle of a row, the mark of where it lands, the row that is held (from categories-parametrage.css). */
+.gestion .tableau td.poignee { width: 1%; padding-right: 0; white-space: nowrap; }
+.gestion .poignee-ligne { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink-muted); cursor: grab; touch-action: none; }
+.gestion .poignee-ligne .icone { width: 18px; height: 18px; }
+.gestion .poignee-ligne:hover { background: var(--bg-tint); color: var(--accent); }
+.gestion .poignee-ligne:active { cursor: grabbing; }
+.gestion .poignee-ligne:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.gestion .tableau tr[draggable="true"] { position: relative; z-index: 1; opacity: 0.45; }
+.gestion .tableau tr.drop-before td { box-shadow: inset 0 3px 0 var(--accent); }
+.gestion .tableau tr.drop-after td { box-shadow: inset 0 -3px 0 var(--accent); }
+
+@media (pointer: coarse) {
+  .gestion .poignee-ligne { width: var(--touch-target); height: var(--touch-target); }
+}
