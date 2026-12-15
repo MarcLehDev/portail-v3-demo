@@ -1,7 +1,7 @@
 import { http, HttpResponse, type HttpHandler } from 'msw';
 import { safeReturnUrl } from '../api/returnUrl';
 import type { components } from '../api/schema';
-import { DEMO_WIDGETS, demoCharte, demoDevices } from './demoData';
+import { DEMO_CODE, DEMO_PASSWORD, DEMO_WIDGETS, demoCharte, demoDevices } from './demoData';
 
 type Problem = components['schemas']['Problem'];
 type Device = components['schemas']['Device'];
@@ -26,7 +26,7 @@ function sessionHandlers(_store: Storage): HttpHandler[] {
     http.get('/api/v1/session', whenSignedIn(_store, () => ({ trustedDevice: false, expiresAt: expiresAt() }))),
     http.post('/api/v1/session', async ({ request }): Promise<Response> => {
       const input = (await request.json()) as SignInRequest;
-      if (!input.password || !input.code) return problem('Identifiants ou code invalides.', 401);
+      if (input.password !== DEMO_PASSWORD || input.code.replace(/[\s-]/g, '') !== DEMO_CODE) return problem('Identifiants ou code invalides.', 401);
       _store.setItem(SESSION_KEY, '1');
       return HttpResponse.json({ redirectTo: safeReturnUrl(input.returnUrl) });
     }),

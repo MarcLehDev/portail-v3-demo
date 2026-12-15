@@ -8,7 +8,7 @@ It is the real React front, running **without any server**: every call to the AP
 
 ## What you can see
 
-- Sign-in screen: the demo accepts any password and any six-digit code (for example `123456`).
+- Sign-in screen: the demo accepts only the credentials shown in its banner (password `demo`, code `123456`) and refuses anything else.
 - Application frame: side menu, right panel, mobile drawer, notifications.
 - Home screen: customisable grid of tiles (drag and drop, resize, hide, per display class), kept in the browser.
 - Graphic charter: tokens and icons of the design system.

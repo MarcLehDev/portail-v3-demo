@@ -5,6 +5,10 @@ type HomeWidget = components['schemas']['HomeWidget'];
 type Charte = components['schemas']['Charte'];
 type CharteColor = components['schemas']['CharteColor'];
 
+/** The only credentials the demo accepts, shown in its banner: nothing secret, nothing real. */
+export const DEMO_PASSWORD: string = 'demo';
+export const DEMO_CODE: string = '123456';
+
 /** Icons of the front, read as text at build time: the demo charter shows the very icons the screens use. */
 const ICON_FILES: Record<string, string> = import.meta.glob('../assets/icons/*.svg', { query: '?raw', import: 'default', eager: true });
 

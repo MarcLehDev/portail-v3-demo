@@ -7,7 +7,9 @@ import { signIn, SignInError } from '../api/session';
 import { server } from '../test/server';
 import { createDemoHandlers } from './demoHandlers';
 
-const CREDENTIALS = { password: 'demo', code: '123456', trustedDevice: false };
+import { DEMO_CODE, DEMO_PASSWORD } from './demoData';
+
+const CREDENTIALS = { password: DEMO_PASSWORD, code: DEMO_CODE, trustedDevice: false };
 
 beforeEach(() => {
   window.sessionStorage.clear();
@@ -19,7 +21,7 @@ describe('demo sign-in', () => {
     await expect(readSession(false)).rejects.toThrow('401');
   });
 
-  it('accepts any password and code, and sends the user to the home page', async () => {
+  it('accepts the credentials shown in the banner, and sends the user to the home page', async () => {
     await expect(signIn(CREDENTIALS)).resolves.toBe('/');
     await expect(readSession(false)).resolves.toMatchObject({ trustedDevice: false });
   });
@@ -39,9 +41,17 @@ describe('demo sign-in', () => {
     await expect(readSession(false)).resolves.toBeDefined();
   });
 
-  it('refuses an empty password the way the real API does', async () => {
-    const attempt: Promise<string> = signIn({ ...CREDENTIALS, password: '' });
+});
+
+describe('demo sign-in refusals and sign-out', () => {
+  it('refuses a wrong password the way the real API does', async () => {
+    const attempt: Promise<string> = signIn({ ...CREDENTIALS, password: 'autre' });
     await expect(attempt).rejects.toBeInstanceOf(SignInError);
+  });
+
+  it('refuses a wrong code even with the right password', async () => {
+    await expect(signIn({ ...CREDENTIALS, code: '000000' })).rejects.toBeInstanceOf(SignInError);
+    await expect(readSession(false)).rejects.toThrow('401');
   });
 
   it('ends the session on sign-out', async () => {
