@@ -93,6 +93,13 @@ describe('management test screen', () => {
   });
 });
 
+describe('question dialog test screen', () => {
+  it('opens in development inside the frame', async () => {
+    renderAt('/Dev/Question');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Essai de la fenêtre de question' }, LAZY_LOAD)).toBeTruthy();
+  });
+});
+
 describe('sign-out in the frame', () => {
   it('sits at the bottom of the menu, signs out and opens the sign-in screen', async () => {
     server.use(

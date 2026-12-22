@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
 import { Link } from 'react-router';
-import { ManagementTable, type Column } from '../components/ManagementTable';
+import { ManagementTable, type Column } from '../components/ManagementTable/ManagementTable';
 import { NAVIGATION, type NavGroup, type NavLink } from '../layout/navigation';
 import { SETTING_DESCRIPTIONS } from './settingsDescriptions';
 

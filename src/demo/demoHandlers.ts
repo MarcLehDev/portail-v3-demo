@@ -1,6 +1,7 @@
 import { http, HttpResponse, type HttpHandler } from 'msw';
 import { safeReturnUrl } from '../api/returnUrl';
 import type { components } from '../api/schema';
+import { surveyHandlers } from './demoSurveys';
 import { DEMO_CODE, DEMO_PASSWORD, DEMO_WIDGETS, demoCharte, demoDevices } from './demoData';
 
 type Problem = components['schemas']['Problem'];
@@ -58,6 +59,7 @@ export function createDemoHandlers(_store: Storage): HttpHandler[] {
     http.get('/api/v1/antiforgery', () => HttpResponse.json({ token: 'demo' })),
     ...sessionHandlers(_store),
     ...deviceHandlers(_store),
+    ...surveyHandlers(_store),
     http.get('/api/v1/home/widgets', whenSignedIn(_store, () => DEMO_WIDGETS)),
     http.get('/api/v1/charte', whenSignedIn(_store, demoCharte)),
     http.all('/api/*', () => problem('Cette fonction n’existe pas dans la démonstration.', 404)),

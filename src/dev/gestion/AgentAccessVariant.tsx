@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
-import { ManagementScreen } from '../../components/ManagementScreen';
-import type { Column } from '../../components/ManagementTable';
-import type { SheetConfig, SheetValues } from '../../components/sheetTypes';
+import { ManagementScreen } from '../../components/ManagementScreen/ManagementScreen';
+import type { Column } from '../../components/ManagementTable/ManagementTable';
+import type { SheetConfig, SheetValues } from '../../components/SheetDialog/sheetTypes';
 import { newId, useLabRows, type VariantProps } from './useLabRows';
 
 interface AgentAccess {

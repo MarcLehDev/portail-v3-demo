@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
-import { ManagementScreen } from '../../components/ManagementScreen';
-import type { Column } from '../../components/ManagementTable';
+import { ManagementScreen } from '../../components/ManagementScreen/ManagementScreen';
+import type { Column } from '../../components/ManagementTable/ManagementTable';
 import { useLabRows, type VariantProps } from './useLabRows';
 
 interface Sender {

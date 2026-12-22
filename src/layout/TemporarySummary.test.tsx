@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { SidePanel } from './SidePanel';
+import { renderPanel } from '../test/panelKit';
 
 afterEach(() => window.localStorage.clear());
 
@@ -11,7 +11,7 @@ async function openFromRail(_name: string): Promise<HTMLElement> {
 }
 
 async function renderReduced(): Promise<void> {
-  render(<SidePanel />);
+  renderPanel();
   await userEvent.click(screen.getByRole('button', { name: 'Réduire le panneau droit' }));
 }
 

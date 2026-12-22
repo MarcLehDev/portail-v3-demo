@@ -140,6 +140,290 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/surveys": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists the surveys with their state, sorted by the server.
+         * @description Sorted by the portal's own rules (state, title, start, end; a second click on the same column reverses). An unknown sort falls back to the default (end date, newest first). The state is computed at the moment of the request, in the Paris time zone.
+         */
+        get: operations["listSurveys"];
+        put?: never;
+        /** Creates a survey; it starts with one empty page. */
+        post: operations["createSurvey"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/in-progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists the surveys open now, with their progress toward the response target (home tile and summary).
+         * @description Active surveys between their start and end, soonest end first. The percentage is capped at 100 while the real response count stays shown. Loaded by the tile on its own: a source that is down only affects this tile.
+         */
+        get: operations["listSurveysInProgress"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        /** Reads a survey as the grid shows it (header, pages, questions, dependencies). */
+        get: operations["readSurvey"];
+        /**
+         * Saves the header of a survey (title, description, dates, active, GDPR notice).
+         * @description The end date is inclusive up to 23:59, Paris time.
+         */
+        put: operations["updateSurvey"];
+        post?: never;
+        /** Deletes a survey with its pages, questions and responses (the front asks for confirmation). */
+        delete: operations["deleteSurvey"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Adds a question at the end of a page.
+         * @description Saved at once: the survey is read again and returned.
+         */
+        post: operations["addSurveyQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}/questions/{questionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Saves a question (text, help, type, options, dependencies).
+         * @description The type of a question is locked once the survey has responses.
+         */
+        put: operations["updateSurveyQuestion"];
+        post?: never;
+        /**
+         * Deletes a question (and its responses; the front asks for confirmation).
+         * @description Refused when another question depends on it, naming those questions.
+         */
+        delete: operations["deleteSurveyQuestion"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}/questions/{questionId}/required": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Marks a question required or optional. */
+        put: operations["setSurveyQuestionRequired"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}/questions/{questionId}/page": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Changes the page of a question; its neighbours follow.
+         * @description Moving forward takes the questions that follow it, moving back takes those that precede it. Refused when a source would end up after its target.
+         */
+        put: operations["moveSurveyQuestionToPage"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}/questions/{questionId}/position": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Places a question before another one, or at the end of a page (drag and drop).
+         * @description Refused when a source would be placed after its target, naming both questions; the grid is unchanged.
+         */
+        put: operations["placeSurveyQuestion"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}/pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Inserts a page after another one, or at the end of the survey. */
+        post: operations["insertSurveyPage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}/pages/{pageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                pageId: components["parameters"]["PageId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Renames a page. */
+        put: operations["renameSurveyPage"];
+        post?: never;
+        /** Deletes a page, only when it is empty. */
+        delete: operations["deleteSurveyPage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}/pages/{pageId}/position": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                pageId: components["parameters"]["PageId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Moves a page up (offset -1) or down (offset 1). */
+        put: operations["moveSurveyPage"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}/responses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Reads the figures of a survey, one pie chart per scale or closed-choice question, and the answers.
+         * @description Pie geometry is computed by the server (viewBox 0 0 180 180, centre 90, radius 86) so that the front draws plain SVG without inline style. A slice class is a tint name (t0 to t11) the style sheet defines.
+         */
+        get: operations["readSurveyResponses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/{surveyId}/responses.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Exports the responses as a CSV file Excel opens with the accents right.
+         * @description UTF-8 with a byte order mark, semicolon separated, one line per respondent. A cell that starts with = + - @ is prefixed so a spreadsheet never runs it as a formula. The file name is reponses-<title slug>-<yyyyMMdd>.csv (Content-Disposition).
+         */
+        get: operations["exportSurveyResponsesCsv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -242,6 +526,250 @@ export interface components {
                 [key: string]: string[];
             };
         };
+        /**
+         * @description Computed on the server, in the Paris time zone, at the moment of the request.
+         * @enum {string}
+         */
+        SurveyState: "active" | "upcoming" | "ended" | "inactive";
+        SurveyListItem: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            description?: string | null;
+            /**
+             * Format: date
+             * @description First day, Paris time.
+             */
+            startDate: string;
+            /**
+             * Format: date
+             * @description Last day included, Paris time.
+             */
+            endDate: string;
+            active: boolean;
+            state: components["schemas"]["SurveyState"];
+            responseCount: number;
+        };
+        SurveyHeaderInput: {
+            title: string;
+            description?: string | null;
+            /** Format: date */
+            startDate: string;
+            /**
+             * Format: date
+             * @description Included until 23:59, Paris time; not before startDate.
+             */
+            endDate: string;
+            active: boolean;
+            showGdpr: boolean;
+        };
+        /**
+         * @description scale is 1 to 5; closed-choice needs at least two distinct options.
+         * @enum {string}
+         */
+        QuestionType: "free-text" | "scale" | "closed-choice";
+        /** @enum {string} */
+        DependencyEffect: "visibility" | "requirement";
+        SurveyCondition: {
+            /**
+             * Format: uuid
+             * @description Absent on a condition being created.
+             */
+            id?: string | null;
+            /**
+             * Format: uuid
+             * @description A closed-choice question placed before the target.
+             */
+            sourceQuestionId: string;
+            expectedValue: string;
+            effect: components["schemas"]["DependencyEffect"];
+        };
+        SurveyQuestion: {
+            /** Format: uuid */
+            id: string;
+            /** @description Global rank, shown as Q1, Q2... */
+            number: number;
+            text: string;
+            help?: string | null;
+            type: components["schemas"]["QuestionType"];
+            /** @description For instance « Choix fermé ». */
+            typeLabel: string;
+            required: boolean;
+            /** Format: uuid */
+            pageId: string;
+            /** @description Empty unless the type is closed-choice. */
+            options: string[];
+            conditions: components["schemas"]["SurveyCondition"][];
+            /** @description Readable form of the conditions, for instance « Afficher si Q2 = "x" ». */
+            dependencies: string[];
+            /** @description Questions that depend on this one (Q4, Q6...). */
+            targets: string[];
+        };
+        SurveyPage: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            rank: number;
+            questions: components["schemas"]["SurveyQuestion"][];
+        };
+        /** @description A survey as the grid shows it. Text fields are plain text, never HTML. */
+        Survey: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            description?: string | null;
+            /** Format: date */
+            startDate: string;
+            /** Format: date */
+            endDate: string;
+            active: boolean;
+            showGdpr: boolean;
+            state: components["schemas"]["SurveyState"];
+            responseCount: number;
+            questionCount: number;
+            /** @description True once the survey has responses. */
+            typeLocked: boolean;
+            pages: components["schemas"]["SurveyPage"][];
+        };
+        SurveyQuestionInput: {
+            text: string;
+            help?: string | null;
+            type: components["schemas"]["QuestionType"];
+            options?: string[] | null;
+            required: boolean;
+            conditions?: components["schemas"]["SurveyCondition"][] | null;
+        };
+        AddSurveyQuestionInput: {
+            /** Format: uuid */
+            pageId: string;
+            question: components["schemas"]["SurveyQuestionInput"];
+        };
+        SurveyRequiredInput: {
+            required: boolean;
+        };
+        SurveyQuestionPageInput: {
+            /** Format: uuid */
+            pageId: string;
+        };
+        SurveyQuestionPlacementInput: {
+            /** Format: uuid */
+            pageId: string;
+            /**
+             * Format: uuid
+             * @description Null places the question at the end of the page.
+             */
+            beforeQuestionId?: string | null;
+        };
+        SurveyPageInsertInput: {
+            /**
+             * Format: uuid
+             * @description Null inserts at the end of the survey.
+             */
+            afterPageId?: string | null;
+            title: string;
+        };
+        SurveyPageTitleInput: {
+            title: string;
+        };
+        SurveyPageMoveInput: {
+            /** @description -1 moves the page up, 1 moves it down. */
+            offset: number;
+        };
+        /** @description A refused or failed edit (RFC 9457 problem, French title). Nothing is invented: when the survey could be read again, it comes back so the grid shows the real state, and the user's input stays in the form. */
+        SurveyRefusal: components["schemas"]["Problem"] & {
+            /** @description The survey as it really is after the refusal; absent when it could not be read. */
+            survey?: components["schemas"]["Survey"] | null;
+            /** @description True when the survey service failed halfway, so a part of the writes may have been applied. */
+            stateMayHaveChanged?: boolean;
+        };
+        SurveySummary: {
+            totalResponses: number;
+            completedResponses: number;
+            inProgressResponses: number;
+            /** @description Percent of responses whose last page was validated. */
+            completionRate: number;
+            /** @description Average of every scale question; null without any scale answer. */
+            scaleAverage?: number | null;
+            /** Format: date-time */
+            lastResponseAt?: string | null;
+            questionCount: number;
+            chartCount: number;
+            freeTextCount: number;
+        };
+        ChartOption: {
+            label: string;
+            count: number;
+            percent: number;
+            /** @description Style class of the slice and of the legend swatch. */
+            tint: string;
+        };
+        PieSlice: {
+            /** @description Index of the option in the chart options. */
+            optionIndex: number;
+            /** @description SVG path; empty for a full circle. */
+            pathData: string;
+            /** @description One option has every answer, draw a full circle (radius 86). */
+            isFullCircle: boolean;
+        };
+        QuestionChart: {
+            /** Format: uuid */
+            questionId: string;
+            number: number;
+            text: string;
+            type: components["schemas"]["QuestionType"];
+            responseCount: number;
+            inProgressCount: number;
+            average?: number | null;
+            options: components["schemas"]["ChartOption"][];
+            slices: components["schemas"]["PieSlice"][];
+        };
+        FreeTextQuestion: {
+            /** Format: uuid */
+            id: string;
+            number: number;
+            text: string;
+        };
+        SurveyAnswerSet: {
+            /** Format: uuid */
+            id: string;
+            sessionId: string;
+            /** Format: date-time */
+            submittedAt: string;
+            completed: boolean;
+            /** @description Plain text answers keyed by question id; a question without answer is absent. */
+            answers: {
+                [key: string]: string;
+            };
+        };
+        SurveyResponses: {
+            /** Format: uuid */
+            surveyId: string;
+            title: string;
+            /** Format: date */
+            startDate: string;
+            /** Format: date */
+            endDate: string;
+            summary: components["schemas"]["SurveySummary"];
+            charts: components["schemas"]["QuestionChart"][];
+            freeTextQuestions: components["schemas"]["FreeTextQuestion"][];
+            responses: components["schemas"]["SurveyAnswerSet"][];
+        };
+        SurveyInProgress: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** Format: date */
+            endDate: string;
+            responseCount: number;
+            /** @description Responses expected (default 50, Portail:Sondages:ObjectifReponses). */
+            target: number;
+            percent: number;
+            /** @description stroke-dashoffset of the gauge ring (circumference 188.5, radius 30), computed by the server. */
+            ringOffset: number;
+        };
+        SurveysInProgress: {
+            surveys: components["schemas"]["SurveyInProgress"][];
+        };
     };
     responses: {
         /** @description The BFF or one of its dependencies is down. */
@@ -280,6 +808,33 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
+        /** @description « Sondage introuvable. » */
+        SurveyNotFound: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+        /** @description The edit broke a rule and nothing was written (« La source doit précéder la question cible. », a missing title...). Field messages are in errors; survey holds the unchanged survey. */
+        SurveyRefused: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["SurveyRefusal"];
+            };
+        };
+        /** @description The survey service is down, too slow or refused the operation (« L'API des sondages est injoignable. », « L'API des sondages a refusé l'opération. »); no technical detail, the detail stays in the server log. */
+        SurveyUpstream: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["SurveyRefusal"];
+            };
+        };
         /** @description More than 10 sign-in attempts a minute from the same address. */
         TooManyRequests: {
             headers: {
@@ -295,6 +850,9 @@ export interface components {
         Csrf: string;
         /** @description Marks a request the user did not trigger (background refresh); it never extends the session. */
         Automatic: "1";
+        SurveyId: string;
+        QuestionId: string;
+        PageId: string;
     };
     requestBodies: never;
     headers: never;
@@ -551,6 +1109,560 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
+        };
+    };
+    listSurveys: {
+        parameters: {
+            query?: {
+                sort?: "state" | "title" | "start" | "end";
+                direction?: "asc" | "desc";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The surveys; empty when there is none. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyListItem"][];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    createSurvey: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyHeaderInput"];
+            };
+        };
+        responses: {
+            /** @description Created; the survey as the grid shows it. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    listSurveysInProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The open surveys; empty when none is open. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveysInProgress"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    readSurvey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The survey. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["SurveyNotFound"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    updateSurvey: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyHeaderInput"];
+            };
+        };
+        responses: {
+            /** @description Saved; the survey read again. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    deleteSurvey: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    addSurveyQuestion: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddSurveyQuestionInput"];
+            };
+        };
+        responses: {
+            /** @description Saved; the survey read again, as the grid shows it. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    updateSurveyQuestion: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyQuestionInput"];
+            };
+        };
+        responses: {
+            /** @description Saved; the survey read again, as the grid shows it. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    deleteSurveyQuestion: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved; the survey read again, as the grid shows it. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    setSurveyQuestionRequired: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyRequiredInput"];
+            };
+        };
+        responses: {
+            /** @description Saved; the survey read again, as the grid shows it. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    moveSurveyQuestionToPage: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyQuestionPageInput"];
+            };
+        };
+        responses: {
+            /** @description Saved; the survey read again, as the grid shows it. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    placeSurveyQuestion: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyQuestionPlacementInput"];
+            };
+        };
+        responses: {
+            /** @description Saved; the survey read again, as the grid shows it. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    insertSurveyPage: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyPageInsertInput"];
+            };
+        };
+        responses: {
+            /** @description Saved; the survey read again, as the grid shows it. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    renameSurveyPage: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                pageId: components["parameters"]["PageId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyPageTitleInput"];
+            };
+        };
+        responses: {
+            /** @description Saved; the survey read again, as the grid shows it. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    deleteSurveyPage: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                pageId: components["parameters"]["PageId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved; the survey read again, as the grid shows it. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    moveSurveyPage: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The token from GET /api/v1/antiforgery. */
+                "X-CSRF-TOKEN": components["parameters"]["Csrf"];
+            };
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+                pageId: components["parameters"]["PageId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyPageMoveInput"];
+            };
+        };
+        responses: {
+            /** @description Saved; the survey read again, as the grid shows it. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["SurveyNotFound"];
+            422: components["responses"]["SurveyRefused"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    readSurveyResponses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The summary, the charts and the answers (most recent first). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyResponses"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["SurveyNotFound"];
+            502: components["responses"]["SurveyUpstream"];
+        };
+    };
+    exportSurveyResponsesCsv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                surveyId: components["parameters"]["SurveyId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The CSV file. */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["SurveyNotFound"];
+            502: components["responses"]["SurveyUpstream"];
         };
     };
 }

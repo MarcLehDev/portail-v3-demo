@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import type { Device } from '../../api/devices';
 import { DEVICE_COLUMNS } from '../../components/deviceColumns';
-import { ManagementScreen } from '../../components/ManagementScreen';
+import { ManagementScreen } from '../../components/ManagementScreen/ManagementScreen';
 import { useLabRows, type VariantProps } from './useLabRows';
 
 const DEVICES: Device[] = [

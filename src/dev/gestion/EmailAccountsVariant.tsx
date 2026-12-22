@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
-import { ManagementScreen } from '../../components/ManagementScreen';
-import type { Column } from '../../components/ManagementTable';
-import type { SheetConfig, SheetRenderContext, SheetValues } from '../../components/sheetTypes';
+import { ManagementScreen } from '../../components/ManagementScreen/ManagementScreen';
+import type { Column } from '../../components/ManagementTable/ManagementTable';
+import type { SheetConfig, SheetRenderContext, SheetValues } from '../../components/SheetDialog/sheetTypes';
 import { newId, useLabRows, type VariantProps } from './useLabRows';
 
 interface EmailAccount {
@@ -29,7 +29,7 @@ function AccountForm({ context }: { context: SheetRenderContext<EmailAccount> })
   const field = (_name: string, _label: string): JSX.Element => (
     <div className="champ">
       <label htmlFor={`compte-${_name}`}>{_label}</label>
-      <input id={`compte-${_name}`} value={context.values[_name] ?? ''} onChange={(_e): void => context.onChange(_name, _e.target.value)} />
+      <input id={`compte-${_name}`} className="champ-pleine" value={context.values[_name] ?? ''} onChange={(_e): void => context.onChange(_name, _e.target.value)} />
       {context.errors[_name] ? <small className="erreur-champ" role="alert">{context.errors[_name]}</small> : null}
     </div>
   );

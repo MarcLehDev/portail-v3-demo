@@ -34,6 +34,7 @@
 .gestion .lien-action { padding: 0; border: 0; background: none; color: var(--accent); font: 600 13px var(--font-body); text-decoration: none; cursor: pointer; }
 .gestion .lien-action:hover { text-decoration: underline; text-underline-offset: 2px; }
 .gestion .lien-action.danger { color: var(--danger); }
+.gestion .lien-action.neutre { color: var(--ink); }
 .gestion .lien-action:disabled { color: var(--ink-ghost); cursor: progress; text-decoration: none; }
 .gestion .lien-action:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .gestion .badge { margin-left: var(--space-8); color: var(--accent); font-size: 12px; font-weight: 700; }
@@ -43,34 +44,53 @@
   .gestion .lien-action { min-height: var(--touch-target); }
 }
 
-/* Sheet (fiche): a native dialog opened by showModal(), from the account sheet of /Profil/CompteEmail.
+/* Sheet (fiche): a native dialog opened by showModal(). Charter « Fenêtres modales »: a fixed width and height whatever the state (error, loading), only the body scrolls.
+   Opened by showModal(), from the account sheet of /Profil/CompteEmail.
    Add, modify and duplicate share it; the result of a creation (token) shows once in the same dialog. */
 .gestion .fiche { padding: 0; border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); }
-.gestion .fiche[open] { width: min(640px, calc(100% - var(--space-40))); max-height: calc(100vh - var(--space-40)); max-height: calc(100dvh - var(--space-40)); margin: auto; box-shadow: var(--shadow-float); }
+.gestion .fiche[open] { width: min(640px, calc(100% - var(--space-40))); height: min(560px, calc(100vh - var(--space-40))); height: min(560px, calc(100dvh - var(--space-40))); margin: auto; box-shadow: var(--shadow-float); }
 .gestion .fiche::backdrop { background: color-mix(in srgb, var(--ink) 45%, transparent); }
-.gestion .fiche[open] form { display: flex; flex-direction: column; max-height: inherit; }
+.gestion .fiche[open] form { display: flex; flex-direction: column; height: 100%; }
 .gestion .fiche-tete { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-20) var(--space-20) var(--space-12); }
 .gestion .fiche-tete h2 { margin: 0; font-size: 22px; font-weight: 800; overflow-wrap: anywhere; }
+.gestion .fiche-tete .icone { width: 18px; height: 18px; }
+.gestion .fermer-fiche { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--rule-strong); border-radius: var(--radius-md); background: var(--bg); color: var(--accent); cursor: pointer; }
+.gestion .fermer-fiche:hover { border-color: var(--accent); background: var(--bg-tint); }
+.gestion .fermer-fiche:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.gestion input[type='checkbox'] { accent-color: var(--accent); }
 .gestion .fiche-corps { flex: 1; padding: var(--space-12) var(--space-20) var(--space-20); overflow-y: auto; }
+.gestion .fiche-pied .btn-danger { background: var(--surface); border: 1px solid var(--danger); color: var(--danger); }
 .gestion .fiche-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-12); padding: var(--space-12) var(--space-20); border-top: 1px solid var(--rule); background: var(--surface); }
+.gestion .fiche-pied-gauche { margin-right: auto; }
 .gestion .fiche-resultat .fiche-pied { margin: var(--space-12) calc(-1 * var(--space-20)) calc(-1 * var(--space-20)); }
 .gestion .fiche .erreur { margin: 0 0 var(--space-12); }
 
 .gestion .grille-champs { display: grid; gap: var(--space-12); }
 .gestion .champ { display: grid; gap: var(--space-4); align-content: start; }
 .gestion .champ label { color: var(--ink-soft); font-size: 13px; font-weight: 700; }
-.gestion .champ input, .gestion .champ select, .gestion .champ textarea { width: 100%; min-height: var(--space-32); padding: var(--space-4) var(--space-8); border: 1px solid var(--rule-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: 400 14px var(--font-body); }
+.gestion .champ input, .gestion .champ select, .gestion .champ textarea { width: auto; max-width: 100%; justify-self: start; min-height: var(--space-32); padding: var(--space-4) var(--space-8); border: 1px solid var(--rule-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: 400 14px var(--font-body); }
 .gestion .champ textarea { resize: vertical; line-height: 1.55; }
+/* Charter « Dimensionnement des champs »: a control takes the width of its expected value (type, options, `size`); long text asks for the whole line. */
+.gestion .champ textarea, .gestion .champ .champ-pleine { width: 100%; justify-self: stretch; }
 .gestion .champ [readonly] { background: var(--bg-alt); color: var(--ink-muted); }
 .gestion .champ [aria-invalid="true"] { border-color: var(--danger); }
 .gestion .champ :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .gestion .champ small { color: var(--ink-muted); font-size: 12px; }
 .gestion .champ .erreur-champ { color: var(--danger); font-weight: 600; }
 .gestion .mono-champ { font-family: var(--font-mono); }
+.gestion .champ .requis { color: var(--accent); }
+/* Charter « Dimensionnement des champs »: fields that belong together (start and end) sit side by side, in a column on a small screen. */
+.gestion .champs-dates, .gestion .champs-lies { display: flex; flex-wrap: wrap; gap: var(--space-12) var(--space-20); }
 
+/* A checkbox in a row of fields sits level with their controls, not with their labels. */
+.gestion .champs-lies { align-items: end; }
+.gestion .champs-lies > label { display: flex; align-items: center; min-height: var(--space-32); }
+.gestion .grille-champs > .note { margin: 0; }
 @media (pointer: coarse) {
   .gestion .champ input, .gestion .champ select, .gestion .champ textarea { min-height: var(--touch-target); font-size: 16px; }
   .gestion .fiche .btn, .gestion .fiche .lien-action { min-height: var(--touch-target); }
+  .gestion .fermer-fiche { width: var(--touch-target); height: var(--touch-target); }
+  .gestion .champs-lies > label { min-height: var(--touch-target); }
 }
 
 /* Reordering: the handle of a row, the mark of where it lands, the row that is held (from categories-parametrage.css). */
@@ -84,6 +104,55 @@
 .gestion .tableau tr.drop-before td { box-shadow: inset 0 3px 0 var(--accent); }
 .gestion .tableau tr.drop-after td { box-shadow: inset 0 -3px 0 var(--accent); }
 
+.gestion .etat { display: inline-block; padding: 0 var(--space-8); border: 1px solid currentColor; border-radius: var(--radius-full); font: 700 12px/16px var(--font-body); }
+.gestion .etat-active { color: var(--accent); }
+.gestion .etat-upcoming { color: var(--attention); }
+.gestion .etat-ended { color: var(--ink-faint); }
+.gestion .etat-inactive { color: var(--ink-muted); }
+
+/* A group of entries the user repeats (options, dependencies): a framed block, one row per entry, the field takes the width the cross leaves. */
+.gestion .bloc { margin: 0; padding: var(--space-12); border: 1px solid var(--rule); border-radius: var(--radius-md); }
+.gestion .bloc legend { padding: 0 var(--space-4); color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+.gestion .bloc > .lien-action { justify-self: start; }
+.gestion .ligne-option { display: flex; align-items: center; gap: var(--space-8); }
+.gestion .ligne-option input { flex: 1; }
+/* A dependency: effect, source and expected answer side by side, wrapping on a narrow window. */
+.gestion .ligne-condition { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+
 @media (pointer: coarse) {
   .gestion .poignee-ligne { width: var(--touch-target); height: var(--touch-target); }
 }
+
+/* The grid of a survey (/Sondages/Edit): header facts, banner, toolbar, the questions page after page, the danger zone. */
+.gestion .lien-retour { display: inline-block; margin: 0 0 var(--space-8); font-size: 13px; }
+.gestion .resume-sondage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-24); margin: var(--space-12) 0; padding: var(--space-12) var(--space-20); border: 1px solid var(--rule); border-radius: var(--radius-lg); }
+.gestion .resume-sondage dt { color: var(--ink-faint); font: 700 12px/1.4 var(--font-body); text-transform: uppercase; letter-spacing: 0.06em; }
+.gestion .resume-sondage dd { margin: 0; font-size: 14px; }
+.gestion .resume-sondage .btn { margin-left: auto; }
+.gestion .bandeau { display: flex; align-items: center; gap: var(--space-8); margin: 0 0 var(--space-12); padding: var(--space-8) var(--space-12); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--radius-md); font-size: 13px; }
+.gestion .bandeau .icone { flex: none; width: 16px; height: 16px; color: var(--accent); }
+.gestion .barre-outils { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin: 0 0 var(--space-12); }
+.gestion .compte { color: var(--ink-faint); font: 400 12px var(--font-mono); }
+.gestion .statut-grille { color: var(--ink-muted); font-size: 13px; }
+.gestion .barre-outils .erreur { margin: 0; }
+.gestion .tableau-questions .numero { color: var(--ink-faint); font: 400 12px var(--font-mono); white-space: nowrap; }
+.gestion .tableau-questions .libelle { width: 100%; }
+.gestion .pastille-type { display: inline-block; padding: 0 var(--space-8); border: 1px solid var(--rule-strong); border-radius: var(--radius-md); color: var(--ink-soft); font-size: 12px; white-space: nowrap; }
+.gestion .tableau-questions .dependance { text-align: center; white-space: nowrap; }
+.gestion .dep { display: inline-grid; place-items: center; color: var(--accent); }
+.gestion .dep .icone { width: 16px; height: 16px; }
+.gestion .tableau-questions select { max-width: 160px; }
+.gestion .tableau-questions .actions-ligne { white-space: nowrap; }
+.gestion .tableau-questions .actions-ligne .icone, .gestion .groupe-actions .icone, .gestion .repli .icone { width: 16px; height: 16px; }
+.gestion .tableau-questions .actions-ligne > * + * { margin-left: var(--space-8); }
+.gestion .tableau .groupe-contenu { gap: var(--space-8); }
+.gestion .titre-page { font-weight: 700; color: var(--ink); }
+.gestion .groupe-actions { display: inline-flex; align-items: center; gap: var(--space-8); }
+.gestion .groupe-actions .bas .icone { transform: rotate(180deg); }
+.gestion .repli .icone { transition: transform 0.15s var(--ease-out); }
+.gestion .repli.ouvert .icone { transform: rotate(90deg); }
+.gestion .page-vide { padding: var(--space-12); color: var(--ink-muted); font-size: 13px; }
+.gestion .zone-danger { margin: var(--space-24) 0 0; padding: var(--space-12) var(--space-20); border: 1px solid var(--danger); border-radius: var(--radius-lg); }
+.gestion .zone-danger h2 { margin: 0 0 var(--space-4); color: var(--danger); font-size: 15px; font-weight: 800; }
+.gestion .zone-danger p { margin: 0 0 var(--space-12); font-size: 13px; }
+.gestion .zone-danger .btn { border-color: var(--danger); color: var(--danger); }

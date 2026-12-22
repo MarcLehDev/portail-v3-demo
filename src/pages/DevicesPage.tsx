@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useDevices, useRevokeDevice, type Device } from '../api/devices';
 import { DEVICE_COLUMNS } from '../components/deviceColumns';
-import { ManagementScreen } from '../components/ManagementScreen';
+import { ManagementScreen } from '../components/ManagementScreen/ManagementScreen';
 
 const LOGIN_PATH: string = '/Login';
 const NOTE: string = 'Ces appareils restent connectés. Couper un appareil le déconnecte à sa requête suivante.';

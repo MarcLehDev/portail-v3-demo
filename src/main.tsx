@@ -1,3 +1,4 @@
+import './app/zodConfig';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClient } from '@tanstack/react-query';
@@ -10,6 +11,7 @@ import './styles/cadre.css';
 import './styles/accueil.css';
 import './styles/pages.css';
 import './styles/gestion.css';
+import './styles/reponses.css';
 
 /**
  * In the demo build only, the network is simulated before anything renders. The comparison is written here, not behind a shared constant:

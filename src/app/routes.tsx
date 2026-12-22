@@ -9,6 +9,9 @@ import { ErrorPage } from '../pages/ErrorPage';
 import { PrivacyPage } from '../pages/PrivacyPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { AppFrame } from '../layout/AppFrame';
+import { SurveyEditPage } from '../pages/SurveyEditPage';
+import { SurveyResponsesPage } from '../pages/SurveyResponsesPage';
+import { SurveysPage } from '../pages/SurveysPage';
 
 export const LOGIN_PATH: string = '/Login';
 
@@ -18,6 +21,7 @@ const DEV_ROUTES: RouteObject[] = import.meta.env.DEV
       { path: '/Dev/Notifications', lazy: async () => ({ Component: (await import('../dev/NotificationsLabPage')).NotificationsLabPage }) },
       { path: '/Dev/Accueil', lazy: async () => ({ Component: (await import('../dev/HomeLabPage')).HomeLabPage }) },
       { path: '/Dev/Gestion', lazy: async () => ({ Component: (await import('../dev/ManagementLabPage')).ManagementLabPage }) },
+      { path: '/Dev/Question', lazy: async () => ({ Component: (await import('../dev/QuestionLabPage')).QuestionLabPage }) },
     ]
   : [];
 
@@ -35,6 +39,9 @@ export const routes: RouteObject[] = [
               { path: '/Information/Charte', element: <ChartePage /> },
               { path: '/Profil', element: <SettingsPage /> },
               { path: '/Profil/Appareils', element: <DevicesPage /> },
+              { path: '/Sondages', element: <SurveysPage /> },
+              { path: '/Sondages/Edit/:id', element: <SurveyEditPage /> },
+              { path: '/Sondages/Reponses/:id', element: <SurveyResponsesPage /> },
               ...DEV_ROUTES,
               { path: '*', element: <NotFoundPage /> },
             ], },

@@ -8,6 +8,13 @@ import logOut from '../assets/icons/log-out.svg?raw';
 import user from '../assets/icons/user.svg?raw';
 import arrowLeft from '../assets/icons/arrow-left.svg?raw';
 import arrowRight from '../assets/icons/arrow-right.svg?raw';
+import arrowUp from '../assets/icons/arrow-up.svg?raw';
+import folder from '../assets/icons/folder.svg?raw';
+import link from '../assets/icons/link.svg?raw';
+import lock from '../assets/icons/lock.svg?raw';
+import pencil from '../assets/icons/pencil.svg?raw';
+import plusCircle from '../assets/icons/plus-circle.svg?raw';
+import trash from '../assets/icons/trash.svg?raw';
 import checkCircle from '../assets/icons/check-circle.svg?raw';
 import chevronRight from '../assets/icons/chevron-right.svg?raw';
 import clock from '../assets/icons/clock.svg?raw';
@@ -27,6 +34,13 @@ const ICONS = {
   'user': user,
   'arrow-left': arrowLeft,
   'arrow-right': arrowRight,
+  'arrow-up': arrowUp,
+  'plus-circle': plusCircle,
+  folder,
+  link,
+  lock,
+  pencil,
+  trash,
   'check-circle': checkCircle,
   'chevron-right': chevronRight,
   clock,

@@ -78,6 +78,6 @@ export default defineConfig(({ mode }) => {
       strictPort: true,
       proxy: { '/api': apiProxy(), '/health': { target: BFF_SOCKET, secure: false } },
     },
-    test: { environment: 'jsdom', globals: true, setupFiles: ['src/test/setup.ts'], include: ['src/**/*.test.{ts,tsx}'] },
+    test: { env: { TZ: 'UTC' }, environment: 'jsdom', globals: true, setupFiles: ['src/test/setup.ts'], include: ['src/**/*.test.{ts,tsx}'] },
   };
 });

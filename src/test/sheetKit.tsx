@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
-import { SheetDialog } from '../components/SheetDialog';
-import type { SheetConfig, SheetMode } from '../components/sheetTypes';
+import { SheetDialog } from '../components/SheetDialog/SheetDialog';
+import type { SheetConfig, SheetMode } from '../components/SheetDialog/sheetTypes';
 
 /** A row of the fake screens the sheet tests use. */
 export interface Fruit {
